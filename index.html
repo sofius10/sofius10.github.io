@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sofía · Desarrolladora web full stack</title>
+  <meta name="description" content="Portafolio de Sofía, desarrolladora web full stack (frontend y backend) y creadora de contenido.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0b0d12; --bg2:#12151d; --card:#161a24; --line:#232838;
+      --text:#e8eaf0; --muted:#9aa1b2; --accent:#7c5cff; --accent2:#22d3ee;
+    }
+    *{margin:0;padding:0;box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{font-family:"Space Grotesk",system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+    a{color:inherit;text-decoration:none}
+    .mono{font-family:"JetBrains Mono",monospace}
+    .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+
+    /* Menú */
+    nav{position:sticky;top:0;z-index:10;background:rgba(11,13,18,.8);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+    nav .wrap{display:flex;justify-content:space-between;align-items:center;height:64px}
+    .logo{font-weight:700;font-size:1.2rem}
+    .logo span{color:var(--accent)}
+    nav ul{display:flex;gap:28px;list-style:none}
+    nav ul a{color:var(--muted);font-size:.95rem;transition:color .2s}
+    nav ul a:hover{color:var(--text)}
+
+    /* Portada */
+    .hero{min-height:88vh;display:flex;align-items:center;position:relative;overflow:hidden}
+    .hero::before{content:"";position:absolute;width:600px;height:600px;right:-150px;top:-100px;
+      background:radial-gradient(circle,rgba(124,92,255,.35),transparent 65%);filter:blur(20px)}
+    .hero::after{content:"";position:absolute;width:400px;height:400px;left:-120px;bottom:-80px;
+      background:radial-gradient(circle,rgba(34,211,238,.18),transparent 65%);filter:blur(20px)}
+    .hero .wrap{position:relative;z-index:1}
+    .tag{display:inline-block;padding:6px 14px;border:1px solid var(--line);border-radius:999px;color:var(--accent2);font-size:.85rem;margin-bottom:24px}
+    .tag::before{content:"● ";color:#4ade80}
+    h1{font-size:clamp(2.3rem,6vw,4.2rem);line-height:1.05;letter-spacing:-.03em;margin-bottom:20px}
+    h1 .grad{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+    .hero p{color:var(--muted);font-size:1.2rem;max-width:580px;margin-bottom:36px}
+    .btns{display:flex;gap:14px;flex-wrap:wrap}
+    .btn{padding:14px 26px;border-radius:10px;font-weight:500;transition:transform .2s,box-shadow .2s}
+    .btn:hover{transform:translateY(-2px)}
+    .btn-main{background:var(--accent);color:#fff;box-shadow:0 8px 30px rgba(124,92,255,.35)}
+    .btn-ghost{border:1px solid var(--line)}
+    .btn-ghost:hover{border-color:var(--accent)}
+
+    /* Secciones */
+    section{padding:100px 0}
+    section:nth-of-type(even){background:var(--bg2)}
+    .label{color:var(--accent2);font-size:.85rem;margin-bottom:10px}
+    h2{font-size:clamp(1.8rem,4vw,2.6rem);letter-spacing:-.02em;margin-bottom:40px}
+    .grid{display:grid;gap:20px}
+    .g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+    .g3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px;transition:border-color .25s,transform .25s}
+    .card:hover{border-color:var(--accent);transform:translateY(-4px)}
+    .card h3{font-size:1.2rem;margin-bottom:10px}
+    .card p{color:var(--muted)}
+    .icon{font-size:1.8rem;margin-bottom:14px}
+
+    /* Sobre mí */
+    .about{max-width:760px}
+    .about p{color:var(--muted);margin-bottom:16px;font-size:1.08rem}
+
+    /* Contenido / marca personal */
+    .brand{display:grid;grid-template-columns:1.2fr 1fr;gap:50px;align-items:center}
+    .brand p{color:var(--muted);margin-bottom:16px;font-size:1.08rem}
+    .handle{font-size:clamp(2rem,5vw,3.2rem);font-weight:700;letter-spacing:-.02em;
+      background:linear-gradient(90deg,var(--accent2),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:12px;display:inline-block}
+    .phone{aspect-ratio:9/16;max-width:260px;margin:0 auto;border-radius:28px;border:1px solid var(--line);
+      background:linear-gradient(160deg,#1c1640,#0e2a33);display:flex;flex-direction:column;justify-content:flex-end;padding:22px;position:relative;overflow:hidden}
+    .phone::before{content:"</>";position:absolute;top:50%;left:50%;transform:translate(-50%,-60%);font-family:"JetBrains Mono",monospace;font-size:4rem;color:rgba(255,255,255,.12)}
+    .phone b{font-size:1rem}
+    .phone small{color:var(--muted)}
+    .topics{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0 28px}
+    .topics span{padding:6px 14px;border-radius:999px;background:rgba(34,211,238,.1);color:var(--accent2);font-size:.85rem}
+
+    /* Habilidades */
+    .skill{display:flex;justify-content:space-between;align-items:center}
+    .badge{font-size:.75rem;padding:4px 10px;border-radius:999px;background:rgba(124,92,255,.15);color:var(--accent)}
+    .badge.learn{background:rgba(34,211,238,.12);color:var(--accent2)}
+
+    /* Proyectos */
+    .proj-top{height:150px;border-radius:12px;margin-bottom:20px;display:flex;align-items:center;justify-content:center;
+      background:repeating-linear-gradient(45deg,#1b2030,#1b2030 10px,#181c2a 10px,#181c2a 20px);color:var(--muted);font-size:.9rem}
+    .tech{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+    .tech span{font-size:.78rem;padding:4px 10px;border:1px solid var(--line);border-radius:6px;color:var(--muted)}
+
+    /* Contacto */
+    .contact{text-align:center}
+    .contact p{color:var(--muted);max-width:520px;margin:0 auto 32px}
+    .socials{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:30px}
+    .socials a{padding:10px 18px;border:1px solid var(--line);border-radius:10px;color:var(--muted);transition:all .2s}
+    .socials a:hover{color:var(--text);border-color:var(--accent)}
+    footer{text-align:center;padding:30px;color:var(--muted);font-size:.85rem;border-top:1px solid var(--line)}
+
+    /* Móvil */
+    @media (max-width:760px){
+      nav ul{display:none}
+      .brand{grid-template-columns:1fr}
+      section{padding:70px 0}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========== MENÚ ========== -->
+  <nav>
+    <div class="wrap">
+      <a href="#" class="logo">Sofía<span>.</span></a>
+      <ul>
+        <li><a href="#sobre-mi">Sobre mí</a></li>
+        <li><a href="#habilidades">Habilidades</a></li>
+        <li><a href="#servicios">Servicios</a></li>
+        <li><a href="#proyectos">Proyectos</a></li>
+        <li><a href="#contenido">Contenido</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ========== PORTADA ========== -->
+  <header class="hero">
+    <div class="wrap">
+      <h1>Soy Sofía.<br><span class="grad">Convierto ideas en webs y apps que funcionan.</span></h1>
+      <p>Desarrolladora web full stack: me encargo tanto del frontend, lo que ves y usas, como del backend, lo que hace que todo funcione por dentro.</p>
+      <div class="btns">
+        <a href="#contacto" class="btn btn-main">Trabajemos juntos</a>
+        <a href="#proyectos" class="btn btn-ghost">Ver proyectos</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========== SOBRE MÍ ========== -->
+  <section id="sobre-mi">
+    <div class="wrap about">
+      <div>
+        <div class="label mono">// sobre mí</div>
+        <h2>Código que funciona, contenido que conecta</h2>
+        <p>Soy desarrolladora web enfocada tanto en frontend como en backend: full stack. Creo webs, apps y, en mis ratos libres, contenido sobre programación y ciberseguridad.</p>
+        <p>Además de programar, comparto lo que aprendo creando contenido, así que sé explicar ideas técnicas de forma clara.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== HABILIDADES ========== -->
+  <section id="habilidades">
+    <div class="wrap">
+      <div class="label mono">// habilidades</div>
+      <h2>Con qué trabajo</h2>
+      <div class="grid g3">
+        <div class="card"><div class="icon">☕</div><div class="skill"><h3>Java</h3><span class="badge">Backend</span></div><p>Lógica de negocio, programación orientada a objetos.</p></div>
+        <div class="card"><div class="icon">🍃</div><div class="skill"><h3>Spring Boot</h3><span class="badge">Backend</span></div><p>APIs REST y aplicaciones web.</p></div>
+        <div class="card"><div class="icon">⚡</div><div class="skill"><h3>JavaScript</h3><span class="badge">Frontend</span></div><p>Webs interactivas y dinámicas.</p></div>
+        <div class="card"><div class="icon">🗄️</div><div class="skill"><h3>SQL</h3><span class="badge">Bases de datos</span></div><p>Diseño y consultas con MySQL y PostgreSQL.</p></div>
+        <div class="card"><div class="icon">🌿</div><div class="skill"><h3>Git y GitHub</h3><span class="badge">Herramientas</span></div><p>Control de versiones y trabajo en equipo.</p></div>
+        <div class="card"><div class="icon">🐳</div><div class="skill"><h3>Docker</h3><span class="badge">DevOps</span></div><p>Contenedores para desplegar aplicaciones fácilmente.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== SERVICIOS (para clientes) ========== -->
+  <section id="servicios">
+    <div class="wrap">
+      <div class="label mono">// servicios</div>
+      <h2>Cómo puedo ayudarte</h2>
+      <div class="grid g3">
+        <div class="card"><div class="icon">🌐</div><h3>Desarrollo web</h3><p>Webs y aplicaciones a medida, del servidor a la pantalla.</p></div>
+        <div class="card"><div class="icon">🔌</div><h3>APIs y backend</h3><p>Servicios con Java y Spring Boot para conectar tu negocio.</p></div>
+        <div class="card"><div class="icon">🛠️</div><h3>Mantenimiento y mejoras</h3><p>Arreglo, actualizo y mejoro webs y aplicaciones que ya tienes.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CONTENIDO / MARCA PERSONAL ========== -->
+  <section id="contenido">
+    <div class="wrap brand">
+      <div>
+        <div class="label mono">// creadora de contenido</div>
+        <a href="https://instagram.com/code.sof" target="_blank" class="handle">@code.sof</a>
+        <!-- CAMBIA: cuéntalo con tus palabras -->
+        <p>Fuera del código de los clientes, comparto mi día a día como desarrolladora: lo que aprendo, lo que construyo y lo que me encuentro por el camino.</p>
+        <p>Mi objetivo es que la programación sea más cercana y fácil de entender para todo el mundo.</p>
+        <!-- CAMBIA: pon los temas de los que hablas -->
+        <div class="topics">
+          <span>Programación</span><span>Java</span><span>Vida de dev</span><span>Ciberseguridad</span><span>Tips</span>
+        </div>
+        <div class="socials" style="justify-content:flex-start;margin:0 0 24px">
+          <a href="https://instagram.com/code.sof" target="_blank">Instagram · @code.sof</a>
+          <a href="https://www.tiktok.com/@codesof" target="_blank">TikTok · @codesof</a>
+          <a href="https://www.youtube.com/@CodeSof10" target="_blank">YouTube · CodeSof10</a>
+        </div>
+        <div class="btns">
+          <a href="https://www.youtube.com/@CodeSof10" target="_blank" class="btn btn-main">Mira mis vídeos</a>
+          <a href="mailto:sofiadevfullstack@gmail.com?subject=Colaboraci%C3%B3n" target="_top" class="btn btn-ghost">Colaboraciones</a>
+        </div>
+      </div>
+      <div class="phone">
+        <b>@code.sof</b>
+        <small>Código, aprendizaje y vida de dev</small>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== PROYECTOS ========== -->
+  <!-- CAMBIA: cuando tengas proyectos, sustituye cada tarjeta. Pon una captura en vez de "Próximamente" y el enlace a GitHub. -->
+  <section id="proyectos">
+    <div class="wrap">
+      <div class="label mono">// proyectos</div>
+      <h2>En lo que estoy trabajando</h2>
+      <div class="grid g3">
+        <a class="card" href="#">
+          <div class="proj-top mono">Próximamente</div>
+          <h3>API de gestión de tareas</h3>
+          <p>API REST para crear, editar y borrar tareas con usuarios y login.</p>
+          <div class="tech"><span>Java</span><span>Spring Boot</span><span>MySQL</span></div>
+        </a>
+        <a class="card" href="#">
+          <div class="proj-top mono">Próximamente</div>
+          <h3>Web interactiva</h3>
+          <p>Aplicación en el navegador que consume datos de una API pública.</p>
+          <div class="tech"><span>JavaScript</span><span>PostgreSQL</span><span>Docker</span></div>
+        </a>
+        <a class="card" href="#">
+          <div class="proj-top mono">Próximamente</div>
+          <h3>Login seguro</h3>
+          <p>Sistema de registro con contraseñas cifradas y protección básica.</p>
+          <div class="tech"><span>Java</span><span>Spring Security</span></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CONTACTO ========== -->
+  <section id="contacto">
+    <div class="wrap contact">
+      <div class="label mono">// contacto</div>
+      <h2>¿Hablamos?</h2>
+      <p>¿Tienes una idea para una web o una app y no sabes por dónde empezar? Te asesoro desde el primer momento: te ayudo a definir qué necesitas, elegimos juntos la mejor solución y la desarrollo de principio a fin. Y si buscas a alguien para tu equipo, también me encantará escucharte. Escríbeme y te respondo lo antes posible.</p>
+      <a href="mailto:sofiadevfullstack@gmail.com" target="_top" class="btn btn-main">sofiadevfullstack@gmail.com</a>
+      <div class="socials">
+        <a href="https://github.com/sofius10" target="_blank">GitHub</a>
+        <a href="https://www.linkedin.com/in/sofia-garcia-lamnafaa-2371061b2" target="_blank">LinkedIn</a>
+        <a href="https://instagram.com/code.sof" target="_blank">Instagram</a>
+        <a href="https://www.tiktok.com/@codesof" target="_blank">TikTok</a>
+        <a href="https://www.youtube.com/@CodeSof10" target="_blank">YouTube</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="mono">© <span id="year"></span> Sofía · Hecho con código</footer>
+  <script>document.getElementById("year").textContent=new Date().getFullYear();</script>
+</body>
+</html>
